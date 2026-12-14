@@ -102,7 +102,7 @@ export default async function ProjectDetailPage({
                 <span className="dot dot-green" />
               </div>
               <span className="window-title mono">
-                {project.slug === "tailoring-turba" ? "tailoringturba.com — Interactive Customizer" : "CoreG1 — Enterprise Inventory & Control Center"}
+                {project.windowTitle}
               </span>
               <span className="window-status mono">
                 {project.liveUrl ? "LIVE DEPLOYMENT" : "OFFLINE-FIRST BUILD"}
