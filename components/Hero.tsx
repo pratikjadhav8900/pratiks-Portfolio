@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { personal } from "@/lib/profileData";
@@ -59,13 +59,12 @@ function Line({ children, delay }: { children: React.ReactNode; delay: number })
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
-  const [paused, setPaused] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const wallY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -140]);
 
   return (
     <section className="intro" id="top" ref={ref}>
-      <motion.div className="intro-wall" style={{ y: wallY }} data-paused={paused} aria-hidden="true">
+      <motion.div className="intro-wall" style={{ y: wallY }} aria-hidden="true">
         {WALL.map((column, i) => (
           <div className="intro-column" key={i}>
             {/* Second copy makes the loop seamless */}
@@ -118,10 +117,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      <button type="button" className="intro-pause" onClick={() => setPaused((value) => !value)} aria-pressed={paused}>
-        {paused ? "Play background" : "Pause background"}
-      </button>
     </section>
   );
 }

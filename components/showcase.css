@@ -42,7 +42,6 @@
 }
 .intro-column:nth-child(2) { animation-direction: reverse; animation-duration: 78s; }
 .intro-column:nth-child(3) { animation-duration: 70s; }
-.intro-wall[data-paused="true"] .intro-column { animation-play-state: paused; }
 .intro-column img {
   width: 100%;
   height: auto;
@@ -106,19 +105,6 @@
   transition: color 0.2s ease;
 }
 .intro-social a:hover { color: var(--white); }
-.intro-pause {
-  position: absolute;
-  right: 40px;
-  bottom: 40px;
-  padding: 12px 16px;
-  border: 1px solid var(--border-strong);
-  border-radius: 99px;
-  background: rgba(8, 8, 8, 0.72);
-  color: rgba(255, 255, 255, 0.8);
-  font: 400 12px var(--font-mono);
-  cursor: pointer;
-}
-.intro-pause:hover { color: var(--white); border-color: rgba(255, 255, 255, 0.4); }
 
 /* ── Project panels ─────────────────────────────── */
 .show { background: var(--black); }
@@ -223,7 +209,6 @@
   .intro h1 { font-size: clamp(48px, 15.5vw, 96px); }
   .intro-text { margin: 18px 0 22px; font-size: 16px; }
   .intro-social { margin-left: 0; }
-  .intro-pause { right: 20px; bottom: 34px; }
 
   .show-head { padding: 80px 20px 32px; }
   .show-card { display: flex; flex-direction: column; align-items: stretch; gap: 36px; padding: 48px 20px 64px; }
@@ -236,5 +221,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .intro-column { animation: none; }
-  .intro-pause { display: none; }
 }
