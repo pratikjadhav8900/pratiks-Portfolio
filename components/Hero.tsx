@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { personal } from "@/lib/profileData";
 
 const SOCIAL_ICONS = [
@@ -34,22 +35,20 @@ const SOCIAL_ICONS = [
   },
 ];
 
-function AnimatedLine({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
+// Screens from the real projects, split into the drifting columns beside the headline.
+const WALL = [
+  ["tara-hero", "oriental-sport", "core-dash", "baba-hero"],
+  ["turba-rack", "baba-kits", "oriental-gallery", "tara-products"],
+  ["oriental-hero", "core-sales", "turba-collection", "turba-hero"],
+];
+
+function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
   return (
-    <span className={className} style={{ display: "block", overflow: "hidden" }}>
+    <span className="intro-line">
       <motion.span
-        style={{ display: "block" }}
         initial={{ y: "105%" }}
         animate={{ y: "0%" }}
-        transition={{ duration: 0.95, delay, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
       >
         {children}
       </motion.span>
@@ -58,103 +57,71 @@ function AnimatedLine({
 }
 
 export default function Hero() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const [paused, setPaused] = useState(false);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const wallY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -140]);
 
   return (
-    <section className="hero" id="top">
-      <div className="hero-inner">
-
-        {/* Top info bar */}
-        <div className="hero-top-bar">
-          <div className="hero-location mono">
-            <i className="red-dot" />
-            <span>{personal.location.toUpperCase()} · OPEN TO THE WORLD</span>
+    <section className="intro" id="top" ref={ref}>
+      <motion.div className="intro-wall" style={{ y: wallY }} data-paused={paused} aria-hidden="true">
+        {WALL.map((column, i) => (
+          <div className="intro-column" key={i}>
+            {/* Second copy makes the loop seamless */}
+            {[...column, ...column].map((name, j) => (
+              <Image
+                key={j}
+                src={`/images/wall/${name}.webp`}
+                alt=""
+                width={640}
+                height={400}
+                sizes="(max-width: 900px) 45vw, 22vw"
+                loading={j < column.length ? "eager" : "lazy"}
+              />
+            ))}
           </div>
-          <div className="hero-role mono">
-            FULL-STACK DEVELOPER &amp; AI SPECIALIST
-          </div>
-        </div>
+        ))}
+      </motion.div>
 
-        {/* Headline */}
-        <div className="hero-headline-area">
-          <div className="hero-headline">
-            <h1>
-              <AnimatedLine delay={0.1}>HI, I&apos;M</AnimatedLine>
-              <AnimatedLine delay={0.25}>PRATIK</AnimatedLine>
-              <AnimatedLine delay={0.4}>
-                <span className="italic-word">full-stack dev.</span>
-                <motion.span
-                  className="hero-inline-badge"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, delay: 0.85 }}
-                >
-                  <i className="red-dot" /> AVAILABLE
-                </motion.span>
-              </AnimatedLine>
-            </h1>
-
-            {/* Role subtitle */}
-            <motion.p
-              className="hero-subtitle mono"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.65 }}
-            >
-              FULL-STACK DEVELOPER&nbsp;&nbsp;/&nbsp;&nbsp;AI TOOLS &amp; AUTOMATION&nbsp;&nbsp;/&nbsp;&nbsp;DATA ANALYST
-            </motion.p>
-          </div>
-
-          {/* Bottom strip */}
-          <motion.div
-            className="hero-bottom-strip"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.8 }}
-          >
-            <p className="hero-intro-text">
-              I build high-performance <strong>full-stack web applications</strong>, desktop software &amp;{" "}
-              <strong>AI-assisted systems</strong> that solve real-world problems.
-            </p>
-
-            <div className="hero-cta-group">
-              <a href="#work" className="cta-button-primary" data-cursor="EXPLORE">
-                <span>VIEW MY WORK</span>
-                <span className="cta-arrow-circle">↗</span>
-              </a>
-              <a href="#contact" className="cta-button-secondary" data-cursor="CONTACT">
-                GET IN TOUCH
-              </a>
+      <div className="intro-copy">
+        <h1>
+          <Line delay={0.05}>Hi, I&apos;m</Line>
+          <Line delay={0.15}>Pratik</Line>
+          <Line delay={0.28}>
+            <em>full-stack dev.</em>
+          </Line>
+        </h1>
+        <p className="intro-text">
+          I design, build, and ship online stores, desktop software, and AI-assisted tools from Pune, India.
+        </p>
+        <div className="intro-actions">
+          <a href="#work" className="cta-button-primary" data-cursor="EXPLORE">
+            <span>VIEW MY WORK</span>
+            <span className="cta-arrow-circle" aria-hidden="true">↓</span>
+          </a>
+          <a href={personal.resumeUrl} target="_blank" rel="noreferrer" className="cta-button-secondary" data-cursor="RESUME">
+            RESUME ↗
+          </a>
+          <div className="intro-social">
+            {SOCIAL_ICONS.map((s) => (
               <a
-                href={personal.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="cta-button-ghost mono"
-                data-cursor="RESUME"
+                key={s.label}
+                href={s.href}
+                target={s.href.startsWith("http") ? "_blank" : undefined}
+                rel={s.href.startsWith("http") ? "noreferrer" : undefined}
+                aria-label={s.label}
               >
-                RESUME ↗
+                {s.icon}
               </a>
-            </div>
-
-            <div className="hero-social-strip">
-              {SOCIAL_ICONS.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  className="hero-social-link"
-                  target={s.href.startsWith("http") ? "_blank" : undefined}
-                  rel={s.href.startsWith("http") ? "noreferrer" : undefined}
-                  aria-label={s.label}
-                  data-cursor={s.label.toUpperCase()}
-                >
-                  {s.icon}
-                </a>
-              ))}
-            </div>
-          </motion.div>
+            ))}
+          </div>
         </div>
       </div>
+
+      <button type="button" className="intro-pause" onClick={() => setPaused((value) => !value)} aria-pressed={paused}>
+        {paused ? "Play background" : "Pause background"}
+      </button>
     </section>
   );
 }

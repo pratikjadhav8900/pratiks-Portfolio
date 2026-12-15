@@ -21,10 +21,10 @@ export default function Home() {
       <CustomCursor />
       <Navigation />
       <Hero />
+      <SelectedWork />
       <MarqueeTicker />
       <StorySection />
       <Experience />
-      <SelectedWork />
       <About />
       <WhatIDo />
       <Services />

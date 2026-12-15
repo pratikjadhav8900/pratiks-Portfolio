@@ -18,6 +18,21 @@ export interface Project {
   windowTitle: string; // caption in the case study's browser-style frame
   badge?: string;
   highlights?: { label: string; value: string }[];
+  showcase: ProjectShowcase;
+}
+
+/** Content for the full-screen project panels on the homepage. */
+export interface ProjectShowcase {
+  title: string;
+  line: string;
+  status: string;
+  stack: string[];
+  address: string; // text in the browser frame's address bar
+  video: string;
+  poster: string;
+  phone?: string;
+  note?: string;
+  theme: { bg: string; fg: string };
 }
 
 export const projectsData: Project[] = [
@@ -68,6 +83,17 @@ export const projectsData: Project[] = [
       { label: "Architecture", value: "Full-Stack Next.js" },
       { label: "Customizer", value: "3D & Interactive" },
     ],
+    showcase: {
+      title: "Tailoring Turba",
+      line: "Bulk apparel and custom tailoring store that I took from first design to live deployment.",
+      status: "Live",
+      stack: ["Next.js", "TypeScript", "PostgreSQL"],
+      address: "tailoringturba.com",
+      video: "/videos/tailoring-turba.mp4",
+      poster: "/images/projects/tailoring-turba-poster.webp",
+      phone: "/images/projects/tailoring-turba-phone.webp",
+      theme: { bg: "#0d3b3e", fg: "#ffffff" },
+    },
   },
   {
     slug: "coreg1",
@@ -117,6 +143,17 @@ export const projectsData: Project[] = [
       { label: "Database", value: "Embedded SQLite" },
       { label: "Distribution", value: "Windows EXE & Portable" },
     ],
+    showcase: {
+      title: "CoreG1",
+      line: "Billing and stock software for shops that keeps working without internet.",
+      status: "Desktop app",
+      stack: ["Electron", "React", "SQLite"],
+      address: "CoreG1 for Windows",
+      video: "/videos/coreg1.mp4",
+      poster: "/images/projects/coreg1-poster.webp",
+      note: "Sample data",
+      theme: { bg: "#142a6b", fg: "#ffffff" },
+    },
   },
   {
     slug: "oriental-sports",
@@ -168,6 +205,17 @@ export const projectsData: Project[] = [
       { label: "Architecture", value: "Storefront + Admin" },
       { label: "Database", value: "Supabase Postgres" },
     ],
+    showcase: {
+      title: "Oriental Sports",
+      line: "Online store with 200+ products, a court cost estimator, and its own admin dashboard.",
+      status: "Live",
+      stack: ["React", "Supabase", "Razorpay"],
+      address: "orientalsports.in",
+      video: "/videos/oriental-sports.mp4",
+      poster: "/images/projects/oriental-sports-poster.webp",
+      phone: "/images/projects/oriental-sports-phone.webp",
+      theme: { bg: "#a80f1c", fg: "#ffffff" },
+    },
   },
   {
     slug: "tara-metals",
@@ -217,6 +265,17 @@ export const projectsData: Project[] = [
       { label: "Enquiries", value: "WhatsApp Quotes" },
       { label: "Framework", value: "Next.js 14" },
     ],
+    showcase: {
+      title: "Tara Metals",
+      line: "Wholesale catalogue where every product opens a ready-written WhatsApp enquiry.",
+      status: "Live demo",
+      stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+      address: "tara-metals-web.vercel.app",
+      video: "/videos/tara-metals.mp4",
+      poster: "/images/projects/tara-metals-poster.webp",
+      phone: "/images/projects/tara-metals-phone.webp",
+      theme: { bg: "#fbf1e1", fg: "#4f0d1b" },
+    },
   },
   {
     slug: "baba-ayurved",
@@ -268,5 +327,16 @@ export const projectsData: Project[] = [
       { label: "Framework", value: "Next.js 16 + React 19" },
       { label: "Design", value: "Mobile-First" },
     ],
+    showcase: {
+      title: "Baba Ayurved",
+      line: "Custom storefront for a family Ayurvedic pharmacy, with Shopify running the cart and checkout.",
+      status: "Preview",
+      stack: ["Next.js", "React", "Shopify API"],
+      address: "baba-ayurved.vercel.app",
+      video: "/videos/baba-ayurved.mp4",
+      poster: "/images/projects/baba-ayurved-poster.webp",
+      phone: "/images/projects/baba-ayurved-phone.webp",
+      theme: { bg: "#2f3d2b", fg: "#f7ecdb" },
+    },
   },
 ];

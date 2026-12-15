@@ -1,17 +1,16 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { personal } from "@/lib/profileData";
 
 const NAV_ITEMS = [
-  { label: "ABOUT", href: "#about" },
-  { label: "EXPERIENCE", href: "#experience" },
-  { label: "WORK", href: "#work" },
-  { label: "SERVICES", href: "#services" },
-  { label: "SKILLS", href: "#skills" },
-  { label: "CONTACT", href: "#contact" },
+  { label: "WORK", href: "/#work" },
+  { label: "EXPERIENCE", href: "/#experience" },
+  { label: "ABOUT", href: "/#about" },
+  { label: "SERVICES", href: "/#services" },
+  { label: "SKILLS", href: "/#skills" },
+  { label: "CONTACT", href: "/#contact" },
 ];
 
 export default function Navigation() {
@@ -22,6 +21,26 @@ export default function Navigation() {
     const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Arriving on /#about etc.: page load cancels the browser's smooth scroll partway, so jump there
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    let active = true;
+    const stop = () => { active = false; };
+    const jump = () => {
+      if (active) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    };
+    requestAnimationFrame(jump);
+    // Fonts change text heights above the target; jump again unless the visitor has started scrolling
+    document.fonts.ready.then(() => requestAnimationFrame(jump));
+    const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+    inputs.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+    return () => {
+      stop();
+      inputs.forEach((type) => window.removeEventListener(type, stop));
+    };
   }, []);
 
   // Lock body scroll when mobile menu is open
@@ -58,16 +77,9 @@ export default function Navigation() {
           style={{
             background: scrolled
               ? "rgba(8, 8, 8, 0.94)"
-              : "rgba(8, 8, 8, 0.4)",
+              : "rgba(8, 8, 8, 0.78)",
           }}
         >
-          <Link href="/" className="brand" data-cursor="HOME" onClick={closeMenu}>
-            <span className="brand-logo">{personal.initials}</span>
-            <strong className="brand-text">
-              PRATIK<br />JADHAV
-            </strong>
-          </Link>
-
           <div className="nav-links" role="navigation" aria-label="Site sections">
             {NAV_ITEMS.map((item) => (
               <a key={item.href} href={item.href} data-cursor="GO">
@@ -87,9 +99,6 @@ export default function Navigation() {
             >
               RESUME ↗
             </a>
-            <span className="availability">
-              <i className="status-dot" /> AVAILABLE
-            </span>
             <button
               className="mobile-menu-toggle"
               type="button"
@@ -120,9 +129,6 @@ export default function Navigation() {
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="mobile-menu-top-bar">
-              <div className="mobile-menu-status mono">
-                <i className="status-dot" /> AVAILABLE FOR WORK
-              </div>
               <button
                 className="mobile-menu-close-btn mono"
                 type="button"

@@ -275,7 +275,7 @@ export default function StorySection() {
             transition={{ duration: 0.4 }}
           >
             <div className="story-idle-label mono">
-              <span className="story-idle-num">01</span>
+              <span className="story-idle-num">02</span>
               <span>/</span>
               <span>{story.label}</span>
             </div>
@@ -309,9 +309,9 @@ export default function StorySection() {
                 className="story-skip-link mono"
                 type="button"
                 onClick={skipStory}
-                aria-label="Skip story and continue to portfolio"
+                aria-label="Skip to experience"
               >
-                SKIP TO PORTFOLIO ↓
+                SKIP TO EXPERIENCE ↓
               </button>
             </motion.div>
           </motion.div>

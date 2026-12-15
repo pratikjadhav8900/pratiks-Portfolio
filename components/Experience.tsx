@@ -135,7 +135,7 @@ export default function Experience() {
     <section className="section exp-section" id="experience">
       <div className="section-label">
         <div className="section-label-left">
-          <span className="section-number mono">02</span>
+          <span className="section-number mono">03</span>
           <span className="section-title">EXPERIENCE &amp; CAREER HISTORY</span>
         </div>
         <span className="section-count mono">

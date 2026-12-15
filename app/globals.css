@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap');
-
 /* ================================================== 
    DESIGN TOKENS
    ================================================== */
@@ -27,9 +25,9 @@
   --sal: env(safe-area-inset-left, 0px);
 
   /* Typography */
-  --font-main: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'DM Mono', monospace;
+  --font-main: var(--font-syne), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-dm-mono), monospace;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -51,6 +49,8 @@ html {
   background-color: var(--black);
   color: var(--white);
   font-family: var(--font-main);
+  font-synthesis-weight: none; /* DM Mono and Instrument Serif have no real bold */
+  font-variant-numeric: lining-nums; /* Syne's default digits sit below cap height */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -59,7 +59,7 @@ html {
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: that would break position: sticky */
   background: var(--black);
   min-height: 100vh;
   max-width: 100vw;
